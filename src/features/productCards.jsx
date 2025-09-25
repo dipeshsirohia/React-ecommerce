@@ -91,58 +91,60 @@ const productCards = () => {
     </div>}
     {/* table format */}
 
-    {!format && <div className="overflow-x-auto">
-  <table className="table-auto w-full border-collapse border border-gray-300 text-center">
-    <thead>
-      <tr className="bg-gray-200">
-        <th className="border border-gray-300 p-2">Image</th>
-        <th className="border border-gray-300 p-2">Title</th>
-        <th className="border border-gray-300 p-2">Description</th>
-        <th className="border border-gray-300 p-2">Price</th>
-        <th className="border border-gray-300 p-2">Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      {  products
-        .filter((el) =>
-          `${el.title} ${el.description}`
-            .toLowerCase()
-            .includes(query.toLowerCase())
-        )
-        .map((prd) => (
-          <tr
-            key={prd.id}
-            className="hover:bg-gray-100 cursor-pointer"
-            onClick={() => Navigate(`/productdetail/${prd.id}`)}
-          >
-            <td className="border border-gray-300 p-2">
-              <img src={prd.image} alt="" className="h-20 mx-auto" />
-            </td>
-            <td className="border border-gray-300 p-2 font-bold text-lg">
-              {prd.title}
-            </td>
-            <td className="border border-gray-300 p-2 text-gray-700">
-              {prd.description.substring(0, 100)}...
-            </td>
-            <td className="border border-gray-300 p-2 font-bold text-green-600">
-              ₹{prd.price}
-            </td>
-            <td className="border border-gray-300 p-2">
-              <button
-                className="bg-green-700 px-3 py-1 text-white font-bold rounded"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  AddToCart(prd.id);
-                }}
-              >
-                Add to Cart
-              </button>
-            </td>
-          </tr>
-        ))}
-    </tbody>
-  </table>
-</div>}
+    {!format && (
+  <div className="overflow-x-auto">
+    <table className="table-auto w-full min-w-[600px] border-collapse border border-gray-300 text-center">
+      <thead>
+        <tr className="bg-gray-200">
+          <th className="border border-gray-300 p-2">Image</th>
+          <th className="border border-gray-300 p-2">Title</th>
+          <th className="border border-gray-300 p-2">Description</th>
+          <th className="border border-gray-300 p-2">Price</th>
+          <th className="border border-gray-300 p-2">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {products
+          .filter((el) =>
+            `${el.title} ${el.description}`
+              .toLowerCase()
+              .includes(query.toLowerCase())
+          )
+          .map((prd) => (
+            <tr
+              key={prd.id}
+              className="hover:bg-gray-100 cursor-pointer"
+              onClick={() => Navigate(`/productdetail/${prd.id}`)}
+            >
+              <td className="border border-gray-300 p-2">
+                <img src={prd.image} alt="" className="h-20 mx-auto" />
+              </td>
+              <td className="border border-gray-300 p-2 font-bold text-lg">
+                {prd.title}
+              </td>
+              <td className="border border-gray-300 p-2 text-gray-700">
+                {prd.description.substring(0, 100)}...
+              </td>
+              <td className="border border-gray-300 p-2 font-bold text-green-600">
+                ₹{prd.price}
+              </td>
+              <td className="border border-gray-300 p-2">
+                <button
+                  className="bg-green-700 px-3 py-1 text-white font-bold rounded"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    AddToCart(prd.id);
+                  }}
+                >
+                  Add to Cart
+                </button>
+              </td>
+            </tr>
+          ))}
+      </tbody>
+    </table>
+  </div>
+)}
       </div>:
       <div className=' flex items-center flex-col'><img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif" alt="loader" />
          <p className='text-5xl'>Loading...</p>
